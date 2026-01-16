@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varnothsava 2025 - College Cultural Fest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="fest-name">VARNOTHSAVA</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="loader-text">Loading Fest Experience...</div>
+        </div>
+    </div>
+
+    <header class="header">
+  <div class="container">
+    <nav class="navbar">
+
+      <!-- Logo -->
+      <div class="nav-brand">
+        <h1 class="logo-text">VARNO<span>THSAVA</span></h1>
+      </div>
+
+      <!-- Right actions -->
+     <div class="nav-actions">
+
+  <!-- Cart Icon -->
+  <div class="cart-link">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="cartCount">0</span>
+</div>
+
+  <button class="btn-register">Register Now</button>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- Hidden Menu -->
+    <div class="menu-panel" id="menuPanel">
+      <a href="#events">Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#schedule">Schedule</a>
+      <a href="javascript:void(0)" 
+      onclick="toggleCart()">My Selections</a>
+      <a href="#profile">Profile</a>
+    </div>
+
+  </div>
+</header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content animate__animated animate__fadeInUp">
+                    <h2 class="hero-title">Experience the <span class="highlight">Colors</span> of Culture</h2>
+                    <p class="hero-subtitle">The Annual Cultural Extravaganza of Our College</p>
+                    <p class="hero-description">Join us for unforgettable days of music, dance, drama, art, and creativity. 
+                        Celebrating talent and the spirit of youth exclusively for our college students.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#events" class="btn btn-primary">Explore Events</a>
+                        <a href="#gallery" class="btn btn-secondary">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-microphone-alt"></i>
+                        <h3 class="stat-number">10+</h3>
+                        <p class="stat-label">Exciting Events</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 class="stat-number">100%</h3>
+                        <p class="stat-label">College Exclusive</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 class="stat-number">Certificates</h3>
+                        <p class="stat-label">For Winners</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <h3 class="stat-number">Multi-Day</h3>
+                        <p class="stat-label">Festival</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="events">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Events</h2>
+                    <p class="section-subtitle">Register for your favorite events and showcase your talent</p>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Events</button>
+                    <button class="filter-btn" data-filter="music">Music</button>
+                    <button class="filter-btn" data-filter="dance">Dance</button>
+                    <button class="filter-btn" data-filter="arts">Arts</button>
+                    <button class="filter-btn" data-filter="tech">Tech</button>
+                </div>
+                
+                <div class="events-grid" id="eventsGrid">
+                    <!-- Events loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div class="cart-modal" id="cartModal">
+  <div class="cart-modal-content">
+    <div class="cart-modal-header">
+      <h3><i class="fas fa-shopping-cart"></i> My Selections</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+
+    <div class="cart-modal-body">
+      <div id="emptyCart" class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <p>No events selected</p>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+
+    <div class="cart-modal-footer">
+      <div class="cart-total">
+        <span>Total Events</span>
+        <span id="cartTotalCount">0</span>
+      </div>
+      <button class="btn btn-primary" id="checkoutBtn">Confirm Registration</button>
+    </div>
+  </div>
+</div>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Fest Gallery</h2>
+                    <p class="section-subtitle">Featured Events Showcase</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="images/photo1.jpeg" alt="Battle of Bands">
+                        <div class="gallery-overlay">
+                            <h3>Battle of Bands</h3>
+                            <p>Rock the stage with your band</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/sing.jpeg" alt="Solo Singing">
+                        <div class="gallery-overlay">
+                            <h3>Solo Singing</h3>
+                            <p>Showcase your beautiful voice</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/fashion.jpeg" alt="Fashion Show">
+                        <div class="gallery-overlay">
+                            <h3>Fashion Show</h3>
+                            <p>Walk the ramp in style</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/yakshagana.jpeg" alt="yakshagana">
+                        <div class="gallery-overlay">
+                            <h3>yakshagana</h3>
+                            <p>Cultural</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/band.jpeg" alt="Musical Nights">
+                        <div class="gallery-overlay">
+                            <h3>Musical Nights</h3>
+                            <p>Put your energy on musics</p>
+                        </div>
+                    </div>
+                    
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="schedule">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Event Schedule</h2>
+                    <p class="section-subtitle">Plan your fest experience</p>
+                </div>
+                
+                <div class="schedule-tabs">
+                    <button class="schedule-tab active" data-day="day1">Day 1</button>
+                    <button class="schedule-tab" data-day="day2">Day 2</button>
+                    <button class="schedule-tab" data-day="day3">Day 3</button>
+                </div>
+                
+                <div class="schedule-content">
+                    <div class="schedule-day active" id="day1">
+                        <div class="schedule-item">
+                            <div class="schedule-time">9:00 AM - 10:00 AM</div>
+                            <div class="schedule-details">
+                                <h4>Inauguration Program</h4>
+                                <p>Main Stage | Grand Opening Ceremony</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Inauguration Program">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">10:30 AM - 1:30 PM</div>
+                            <div class="schedule-details">
+                                <h4>Solo Singing Competition</h4>
+                                <p>Auditorium | Western & Classical Categories</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Solo Singing">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">2:30 PM - 5:30 PM</div>
+                            <div class="schedule-details">
+                                <h4>Dance Competition</h4>
+                                <p>Open Air Theater | Solo & Group Categories</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Dance Competition">+ Add</button>
+                        </div>
+                        <div class="schedule-item highlight">
+                            <div class="schedule-time">7:00 PM - 9:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Battle of Bands</h4>
+                                <p>Main Stage | Rock, Pop, Indie Bands</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Battle of Bands">+ Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-day" id="day2">
+                        <div class="schedule-item highlight">
+                            <div class="schedule-time">9:00 AM - 6:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>MOTO MANIA</h4>
+                                <p>College Grounds | Gaming Zone & Bike Show</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Moto Mania">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">9:00 AM - 12:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>E-Sports Tournament</h4>
+                                <p>Computer Lab | BGMI, Free Fire Competitions</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="E-Sports">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">1:00 PM - 4:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Bike Stunt Show</h4>
+                                <p>College Grounds | Professional Performances</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Bike Stunt Show">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">4:00 PM - 6:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Gaming Marathon</h4>
+                                <p>Computer Lab | Console & PC Games</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Gaming Marathon">+ Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-day" id="day3">
+                        <div class="schedule-item highlight">
+                            <div class="schedule-time">9:00 AM - 1:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>TRADITIONAL DAY</h4>
+                                <p>Throughout Campus | Cultural Celebrations</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Traditional Day">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">9:00 AM - 11:00 AM</div>
+                            <div class="schedule-details">
+                                <h4>Traditional Fashion Show</h4>
+                                <p>Main Stage | Ethnic Wear Competition</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Traditional Fashion Show">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">11:00 AM - 1:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Cultural Performances</h4>
+                                <p>Auditorium | Folk Dance & Music</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Cultural Performances">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">2:00 PM - 4:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Prize Distribution - Tech Events</h4>
+                                <p>Main Stage | Coding & Tech Competitions</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Prize Distribution">+ Add</button>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">4:00 PM - 5:00 PM</div>
+                            <div class="schedule-details">
+                                <h4>Valedictory Ceremony</h4>
+                                <p>Main Stage | Closing & Thanks Giving</p>
+                            </div>
+                            <button class="btn-schedule-add" data-event="Valedictory">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- Profile Section -->
+        <section id="profile" class="profile">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Your Profile</h2>
+                    <p class="section-subtitle">Manage your fest participation</p>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="User Avatar">
+                            <div class="profile-status online"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h3 class="profile-name">Student Participant</h3>
+                            <p class="profile-id">College Student</p>
+                            <div class="profile-badges">
+                                <span class="badge"><i class="fas fa-medal"></i> Fest Enthusiast</span>
+                                <span class="badge"><i class="fas fa-star"></i> First Timer</span>
+                            </div>
+                        </div>
+                        <button class="btn-edit-profile">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <small>Email</small>
+                                <p>student@ourcollege.edu</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <small>Phone</small>
+                                <p>+91 XXXXX XXXXX</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <small>Department</small>
+                                <p>Select Department</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <small>Registered Events</small>
+                                <p id="registeredEvents">0 Events</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <h4>Fest Participation</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%" id="participationProgress"></div>
+                            </div>
+                            <span id="participationText">Not Started</span>
+                        </div>
+                        <div class="stat">
+                            <h4>Participation Level</h4>
+                            <div class="level-indicator">
+                                <div class="level-dot active"></div>
+                                <div class="level-dot"></div>
+                                <div class="level-dot"></div>
+                                <div class="level-dot"></div>
+                                <div class="level-dot"></div>
+                            </div>
+                            <span id="levelText">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+<section class="features">
+  <p>🎭 Cultural Events, Competitions & Fashion Shows</p>
+  <p>🖼️ Gallery • My Selections • Profile Access</p>
+  <p>📅 Complete Schedule & Easy Registration</p>
+</section>
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+</body>
+</html>
